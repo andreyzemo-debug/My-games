@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Epic&Games — Coin Blaster</title>
+  <meta name="description" content="An action-packed 2D coin collecting shooter. Fight enemies, collect coins, and defeat epic bosses in a neon pixel world." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#09090B',
+            primary: '#4F46E5',
+            secondary: '#06B6D4',
+            accent: '#F59E0B',
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-bg text-white font-body overflow-x-hidden">
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-inner">
+      <div class="loader-logo">EPIC<span>&</span>GAMES</div>
+      <div class="loader-bar-track"><div class="loader-bar" id="loader-bar"></div></div>
+      <div class="loader-text" id="loader-text">Initializing...</div>
+    </div>
+  </div>
+
+  <!-- Mouse Glow -->
+  <div id="mouse-glow"></div>
+
+  <!-- Particles Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-epic">EPIC</span><span class="logo-amp">&</span><span class="logo-games">GAMES</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#roadmap" class="nav-link">Roadmap</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li><a href="#news" class="nav-link">News</a></li>
+        <li><a href="#community" class="nav-link">Community</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="https://my-game-chi-three.vercel.app/" target="_blank" class="btn-launch ripple">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Launch Game
+      </a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero-section">
+    <div class="hero-bg-orb orb1"></div>
+    <div class="hero-bg-orb orb2"></div>
+    <div class="hero-bg-orb orb3"></div>
+    <div class="hero-floating-coins" id="hero-coins"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">
+        <span class="eyebrow-dot"></span>
+        Now Available — Free to Play
+        <span class="eyebrow-dot"></span>
+      </div>
+      <h1 class="hero-title reveal">
+        COIN<br/><span class="hero-title-accent">BLASTER</span>
+      </h1>
+      <p class="hero-subtitle reveal" id="typing-target"></p>
+      <div class="hero-actions reveal">
+        <a href="https://my-game-chi-three.vercel.app/" target="_blank" class="btn-primary ripple">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Play Now
+        </a>
+        <a href="#about" class="btn-ghost ripple">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          Watch Trailer
+        </a>
+      </div>
+      <div class="hero-badges reveal">
+        <div class="hero-badge">
+          <span class="badge-num">4.9</span>
+          <span class="badge-label">★ Rating</span>
+        </div>
+        <div class="hero-badge-sep"></div>
+        <div class="hero-badge">
+          <span class="badge-num">500K+</span>
+          <span class="badge-label">Players</span>
+        </div>
+        <div class="hero-badge-sep"></div>
+        <div class="hero-badge">
+          <span class="badge-num">Free</span>
+          <span class="badge-label">To Play</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="section-label reveal">The Story</div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="section-title reveal">A Universe Built<br/>on Chaos and <span class="text-accent">Gold</span></h2>
+          <p class="about-body reveal">
+            In a fractured neon dimension where physics is optional and greed is currency, you are the last salvager. Armed with a prototype plasma cannon and an insatiable need for treasure, you drop into procedurally charged arenas where coins rain from every enemy you eliminate.
+          </p>
+          <p class="about-body reveal">
+            Coin Blaster is not a game you play to relax. It's a game you play to <em>feel alive</em>. Fast, punishing, and irresistibly replayable, it fuses the twitchy satisfaction of bullet-hell shooters with the dopamine loop of arcade coin collecting — wrapped in gorgeous hand-crafted pixel art.
+          </p>
+          <p class="about-body reveal">
+            Every run is different. Every death teaches you something. Every boss is a puzzle wrapped in fury. Progress is earned, not given.
+          </p>
+          <div class="about-pills reveal">
+            <span class="pill">Pixel Art</span>
+            <span class="pill">Rogue-lite</span>
+            <span class="pill">Bullet Hell</span>
+            <span class="pill">Single Player</span>
+            <span class="pill">Controller Support</span>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          <div class="about-card glass">
+            <div class="about-card-icon">🎯</div>
+            <h3>The Goal</h3>
+            <p>Survive wave after wave of enemies, collect every coin you can, and reach the boss arena at the end of each level.</p>
+          </div>
+          <div class="about-card glass">
+            <div class="about-card-icon">⚡</div>
+            <h3>The Gameplay</h3>
+            <p>Dash, shoot, dodge, and collect. Use coin multipliers and power-ups strategically. Every decision is high stakes.</p>
+          </div>
+          <div class="about-card glass">
+            <div class="about-card-icon">🔥</div>
+            <h3>Why It's Fun</h3>
+            <p>The feedback loop is relentless. The sounds, visuals, and progression all conspire to keep you saying "just one more run."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section-pad features-section">
+    <div class="container">
+      <div class="section-label reveal">What's Inside</div>
+      <h2 class="section-title text-center reveal">Built for <span class="text-gradient">Greatness</span></h2>
+      <p class="section-sub text-center reveal">Every system in Coin Blaster was designed with one goal: to make you feel unstoppable, then humble you immediately.</p>
+      <div class="features-grid">
+
+        <div class="feature-card glass reveal">
+          <div class="feature-icon" style="--fi-color: #4F46E5;">⚡</div>
+          <h3>Blazing Fast Gameplay</h3>
+          <p>Runs at a locked 60 FPS with sub-frame input response. If you can think it, your character can do it before your enemy reacts.</p>
+        </div>
+
+        <div class="feature-card glass reveal">
+          <div class="feature-icon" style="--fi-color: #F59E0B;">🪙</div>
+          <h3>Coin Collection System</h3>
+          <p>Coins fly from every enemy in physics-simulated arcs. Chain kills to activate multipliers. Build combos to trigger coin storms.</p>
+        </div>
+
+        <div class="feature-card glass reveal">
+          <div class="feature-icon" style="--fi-color: #EF4444;">💀</div>
+          <h3>Epic Boss Battles</h3>
+          <p>12 unique bosses, each with multi-phase patterns, special attacks, and devastating ultimate moves. No two fights feel the same.</p>
+        </div>
+
+        <div class="feature-card glass reveal">
+          <div class="feature-icon" style="--fi-color: #06B6D4;">🔫</div>
+          <h3>Unique Weapon Arsenal</h3>
+          <p>Over 30 unlockable weapons from plasma rifles to gravity launchers. Each synergizes differently with upgrade paths.</p>
+        </div>
+
+        <div class="feature-card glass reveal">
+          <div class="feature-icon" style="--fi-color: #8B5CF6;">🎨</div>
+          <h3>Hand-Crafted Pixel Art</h3>
+          <p>Every sprite, effect, and background tile was drawn by hand at 1x resolution then scaled with intention. Retro soul, modern polish.</p>
+        </div>
+
+        <div class="feature-card glass reveal">
+          <div class="feature-icon" style="--fi-color: #EC4899;">🎵</div>
+          <h3>Dynamic Soundtrack</h3>
+          <p>An adaptive chiptune-meets-synthwave score that shifts based on intensity. The music responds to your play style in real time.</p>
+        </div>
+
+        <div class="feature-card glass reveal">
+          <div class="feature-icon" style="--fi-color: #F59E0B;">🏆</div>
+          <h3>Achievement System</h3>
+          <p>60+ achievements ranging from trivial milestones to devilishly difficult secrets. Hunt every one if you dare.</p>
+        </div>
+
+        <div class="feature-card glass reveal">
+          <div class="feature-icon" style="--fi-color: #06B6D4;">📊</div>
+          <h3>Global Leaderboard</h3>
+          <p>Compete daily and weekly across three categories: Coins, Speed, and Score. Climb the ranks. Prove your dominance.</p>
+        </div>
+
+        <div class="feature-card glass reveal">
+          <div class="feature-icon" style="--fi-color: #10B981;">🔍</div>
+          <h3>Hidden Secrets</h3>
+          <p>Alternate routes, secret rooms, cryptic codes, and a hidden story layer for those willing to look beyond the obvious path.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section-pad">
+    <div class="container">
+      <div class="section-label reveal">Screenshots</div>
+      <h2 class="section-title text-center reveal">See It in <span class="text-gradient">Action</span></h2>
+      <p class="section-sub text-center reveal">Visual snapshots from the depths of the coin dimension.</p>
+      <div class="gallery-grid" id="gallery-grid">
+        <div class="gallery-item reveal" data-index="0">
+          <div class="gallery-thumb" style="background: linear-gradient(135deg, #1e1b4b 0%, #4F46E5 50%, #06B6D4 100%);">
+            <div class="gallery-placeholder">
+              <div class="gallery-scene arena"></div>
+            </div>
+            <div class="gallery-overlay">
+              <span>⚔️ Battle Arena</span>
+              <button class="gallery-zoom">View</button>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal" data-index="1">
+          <div class="gallery-thumb" style="background: linear-gradient(135deg, #1a0a00 0%, #92400e 50%, #F59E0B 100%);">
+            <div class="gallery-placeholder">
+              <div class="gallery-scene coins"></div>
+            </div>
+            <div class="gallery-overlay">
+              <span>🪙 Coin Storm</span>
+              <button class="gallery-zoom">View</button>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal" data-index="2">
+          <div class="gallery-thumb" style="background: linear-gradient(135deg, #0a0a1a 0%, #1e1b4b 50%, #7c3aed 100%);">
+            <div class="gallery-placeholder">
+              <div class="gallery-scene boss"></div>
+            </div>
+            <div class="gallery-overlay">
+              <span>💀 Boss Encounter</span>
+              <button class="gallery-zoom">View</button>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal" data-index="3">
+          <div class="gallery-thumb" style="background: linear-gradient(135deg, #0a1a0a 0%, #065f46 50%, #10B981 100%);">
+            <div class="gallery-placeholder">
+              <div class="gallery-scene shop"></div>
+            </div>
+            <div class="gallery-overlay">
+              <span>🔫 Weapon Select</span>
+              <button class="gallery-zoom">View</button>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal" data-index="4">
+          <div class="gallery-thumb" style="background: linear-gradient(135deg, #1a001a 0%, #7e1d7e 50%, #EC4899 100%);">
+            <div class="gallery-placeholder">
+              <div class="gallery-scene upgrade"></div>
+            </div>
+            <div class="gallery-overlay">
+              <span>⚡ Upgrade Tree</span>
+              <button class="gallery-zoom">View</button>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal" data-index="5">
+          <div class="gallery-thumb" style="background: linear-gradient(135deg, #001a1a 0%, #0e7490 50%, #06B6D4 100%);">
+            <div class="gallery-placeholder">
+              <div class="gallery-scene leaderboard"></div>
+            </div>
+            <div class="gallery-overlay">
+              <span>📊 Leaderboard</span>
+              <button class="gallery-zoom">View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Modal -->
+  <div id="gallery-modal" class="gallery-modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close">✕</button>
+      <div id="modal-img-wrap"></div>
+      <div class="modal-nav">
+        <button id="modal-prev">←</button>
+        <span id="modal-counter">1 / 6</span>
+        <button id="modal-next">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAMEPLAY TIMELINE -->
+  <section id="gameplay" class="section-pad gameplay-section">
+    <div class="container">
+      <div class="section-label reveal">How It Works</div>
+      <h2 class="section-title text-center reveal">The Loop of <span class="text-gradient">Destruction</span></h2>
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-icon" style="--ti: #4F46E5;">🚀</div>
+          <div class="timeline-content glass">
+            <span class="timeline-step">01</span>
+            <h3>Spawn & Assess</h3>
+            <p>You drop into the arena with a basic loadout. Enemies are already swarming. Pick your first move carefully — the opening seconds set the tone for the entire run.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-icon" style="--ti: #EF4444;">⚔️</div>
+          <div class="timeline-content glass">
+            <span class="timeline-step">02</span>
+            <h3>Fight & Dodge</h3>
+            <p>Move constantly. Shoot everything. Master the dodge roll to phase through projectiles. Enemies escalate in type and number every 30 seconds.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-icon" style="--ti: #F59E0B;">🪙</div>
+          <div class="timeline-content glass">
+            <span class="timeline-step">03</span>
+            <h3>Collect Coins</h3>
+            <p>Every kill drops coins. Chain eliminations for multipliers. Let coins sit too long and enemies absorb them — stolen coins power up your adversaries.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-icon" style="--ti: #06B6D4;">🔧</div>
+          <div class="timeline-content glass">
+            <span class="timeline-step">04</span>
+            <h3>Upgrade & Evolve</h3>
+            <p>Between waves, spend your coins at the Upgrade Station. Buff damage, unlock new weapon mods, or invest in mobility and defense. Every build is different.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-icon" style="--ti: #7C3AED;">💀</div>
+          <div class="timeline-content glass">
+            <span class="timeline-step">05</span>
+            <h3>Face the Boss</h3>
+            <p>At the end of each level, a unique boss awaits. Study its patterns. Exploit its weaknesses. Hit the critical windows. One mistake and you're starting over.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-icon" style="--ti: #10B981;">🏆</div>
+          <div class="timeline-content glass">
+            <span class="timeline-step">06</span>
+            <h3>Victory or Rebirth</h3>
+            <p>Win and claim legendary loot, permanent unlocks, and leaderboard points. Die and start fresh — but with meta-progression intact. Every run makes you stronger.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTICS -->
+  <section class="section-pad stats-section">
+    <div class="container">
+      <div class="section-label reveal">By the Numbers</div>
+      <h2 class="section-title text-center reveal">The Scale of <span class="text-gradient">Coin Blaster</span></h2>
+      <div class="stats-grid">
+        <div class="stat-card glass reveal">
+          <div class="stat-icon">🪙</div>
+          <div class="stat-num" data-target="2400000">0</div>
+          <div class="stat-label">Coins Collected</div>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon">👤</div>
+          <div class="stat-num" data-target="500000">0</div>
+          <div class="stat-label">Active Players</div>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon">🗺️</div>
+          <div class="stat-num" data-target="15">0</div>
+          <div class="stat-label">Levels</div>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon">👾</div>
+          <div class="stat-num" data-target="48">0</div>
+          <div class="stat-label">Enemy Types</div>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon">🔫</div>
+          <div class="stat-num" data-target="32">0</div>
+          <div class="stat-label">Weapons</div>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon">💀</div>
+          <div class="stat-num" data-target="12">0</div>
+          <div class="stat-label">Boss Encounters</div>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-num" data-target="60">0</div>
+          <div class="stat-label">Achievements</div>
+        </div>
+        <div class="stat-card glass reveal">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-num" data-target="49" data-decimal="true">0</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap" class="section-pad">
+    <div class="container">
+      <div class="section-label reveal">What's Coming</div>
+      <h2 class="section-title text-center reveal">The <span class="text-gradient">Roadmap</span></h2>
+      <p class="section-sub text-center reveal">We're just getting started. Here's where Coin Blaster is headed.</p>
+      <div class="roadmap-list">
+
+        <div class="roadmap-item roadmap-done reveal">
+          <div class="roadmap-marker"><span class="rm-inner">✓</span></div>
+          <div class="roadmap-body glass">
+            <div class="roadmap-meta"><span class="rm-version">v1.0</span><span class="rm-tag done">Released</span></div>
+            <h3>Foundation Launch</h3>
+            <ul>
+              <li>Core shooting and coin mechanics</li>
+              <li>5 fully playable levels</li>
+              <li>4 boss encounters</li>
+              <li>8 weapons available</li>
+              <li>Global leaderboard (daily & weekly)</li>
+              <li>30 achievements</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="roadmap-item roadmap-done reveal">
+          <div class="roadmap-marker"><span class="rm-inner">✓</span></div>
+          <div class="roadmap-body glass">
+            <div class="roadmap-meta"><span class="rm-version">v1.1</span><span class="rm-tag done">Released</span></div>
+            <h3>The Weapon Expansion</h3>
+            <ul>
+              <li>12 new weapons added</li>
+              <li>Upgrade tree overhaul</li>
+              <li>3 new enemy types</li>
+              <li>Accessibility settings added</li>
+              <li>Bug fixes & performance improvements</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="roadmap-item roadmap-active reveal">
+          <div class="roadmap-marker"><span class="rm-inner active-pulse">▶</span></div>
+          <div class="roadmap-body glass roadmap-glow">
+            <div class="roadmap-meta"><span class="rm-version">v2.0</span><span class="rm-tag active">In Progress</span></div>
+            <h3>The Deep Dive Update</h3>
+            <ul>
+              <li>10 new levels across 2 biomes</li>
+              <li>8 new boss fights</li>
+              <li>Challenge Mode (daily runs)</li>
+              <li>New weapon class: Area Denial</li>
+              <li>Full OST release on streaming platforms</li>
+              <li>30 new achievements</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="roadmap-item roadmap-future reveal">
+          <div class="roadmap-marker"><span class="rm-inner">◈</span></div>
+          <div class="roadmap-body glass">
+            <div class="roadmap-meta"><span class="rm-version">v3.0</span><span class="rm-tag future">Planned</span></div>
+            <h3>Multiplayer — Co-op Chaos</h3>
+            <ul>
+              <li>2-player online co-op mode</li>
+              <li>Shared coin economy between partners</li>
+              <li>Co-op exclusive bosses</li>
+              <li>Voice chat integration</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="roadmap-item roadmap-future reveal">
+          <div class="roadmap-marker"><span class="rm-inner">◈</span></div>
+          <div class="roadmap-body glass">
+            <div class="roadmap-meta"><span class="rm-version">v4.0</span><span class="rm-tag future">Planned</span></div>
+            <h3>New Worlds Expansion</h3>
+            <ul>
+              <li>3 entirely new maps with unique physics</li>
+              <li>Cross-dimension storyline continuation</li>
+              <li>Community-voted level design</li>
+              <li>Modding toolkit release</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" class="section-pad news-section">
+    <div class="container">
+      <div class="section-label reveal">Latest</div>
+      <h2 class="section-title text-center reveal">Game <span class="text-gradient">Updates</span></h2>
+      <div class="news-grid">
+
+        <div class="news-card glass reveal">
+          <div class="news-badge" style="background: #10B981;">NEW</div>
+          <div class="news-date">June 20, 2026</div>
+          <h3>v2.0 Beta Testing Now Open</h3>
+          <p>Join over 5,000 early testers exploring the Deep Dive update before public launch. Two new biomes, faster enemies, and a completely rebalanced upgrade tree await.</p>
+          <a href="#" class="news-link">Read Update →</a>
+        </div>
+
+        <div class="news-card glass reveal">
+          <div class="news-badge" style="background: #4F46E5;">PATCH</div>
+          <div class="news-date">June 8, 2026</div>
+          <h3>v1.1.3 Hotfix — Boss Exploit Fixed</h3>
+          <p>The Gravity Launcher exploit that allowed players to clip through the Titan Warden's phase barrier has been patched. Additional minor balancing applied to Wave 7.</p>
+          <a href="#" class="news-link">Read Update →</a>
+        </div>
+
+        <div class="news-card glass reveal">
+          <div class="news-badge" style="background: #F59E0B;">EVENT</div>
+          <div class="news-date">May 30, 2026</div>
+          <h3>Summer Coin Rush Event — 2x Multipliers All Week</h3>
+          <p>For 7 days, all coin multipliers are doubled across every level. Compete for the top 100 leaderboard spots to claim the exclusive Gold Frame cosmetic.</p>
+          <a href="#" class="news-link">Read Update →</a>
+        </div>
+
+        <div class="news-card glass reveal">
+          <div class="news-date">May 15, 2026</div>
+          <h3>Coin Blaster Hits 500,000 Players</h3>
+          <p>We never expected this. Half a million players have now fought through the coin dimension. To celebrate, all players receive the Veteran's Badge achievement automatically.</p>
+          <a href="#" class="news-link">Read Update →</a>
+        </div>
+
+        <div class="news-card glass reveal">
+          <div class="news-date">April 28, 2026</div>
+          <h3>Controller Remapping Now Available</h3>
+          <p>Full controller remapping support has been added to the settings screen. Xbox, PlayStation, and generic USB controllers are all now fully supported with haptic feedback.</p>
+          <a href="#" class="news-link">Read Update →</a>
+        </div>
+
+        <div class="news-card glass reveal">
+          <div class="news-date">April 10, 2026</div>
+          <h3>v1.1 Weapon Expansion — Full Patch Notes</h3>
+          <p>12 new weapons, a redesigned upgrade tree, 3 new enemies, and a mountain of quality-of-life improvements. Here's everything that changed in our biggest update to date.</p>
+          <a href="#" class="news-link">Read Update →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section-pad">
+    <div class="container faq-container">
+      <div class="section-label reveal">Got Questions?</div>
+      <h2 class="section-title text-center reveal">Frequently <span class="text-gradient">Asked</span></h2>
+      <div class="faq-list" id="faq-list">
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span>Is Coin Blaster free to play?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, completely. Coin Blaster is 100% free to play with no paywalls, no pay-to-win mechanics, and no energy systems. Everything in the game is unlockable through gameplay. We make no money from you — this is pure passion.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span>What devices does it run on?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Coin Blaster runs directly in any modern web browser — Chrome, Firefox, Safari, and Edge are all fully supported. No downloads or installs needed. It's also playable on mobile, though a desktop or laptop gives the best experience.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span>Does it support controllers?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Xbox, PlayStation, and generic USB gamepads are all supported via the Web Gamepad API. Full button remapping is available in the settings menu. Haptic feedback is supported on compatible controllers.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span>Is there a storyline?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, though it unfolds through environmental storytelling, hidden collectibles, and cryptic boss dialogue rather than cutscenes. Players who explore thoroughly will piece together the full lore of the coin dimension — and it's darker than you might expect.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span>How does the leaderboard work?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>There are three leaderboard categories: total coins collected, fastest level completion, and highest single-run score. Rankings reset weekly and daily for seasonal competitions. An all-time leaderboard is also maintained permanently.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span>Is multiplayer coming?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes — 2-player online co-op is on our v3.0 roadmap. We're designing it from the ground up rather than bolting it on, so it will introduce co-op-specific mechanics including a shared coin pool and exclusive co-op boss encounters.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span>How often do you update the game?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We target a major content update every 6–8 weeks and push hotfixes as needed. The v2.0 Deep Dive update is currently in beta. Community feedback heavily shapes what we build next — join our Discord to vote on features.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span>Can I report bugs or suggest features?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Please do. Join our Discord server for direct access to the dev team, or submit a bug report via GitHub Issues. Feature requests with the most community upvotes get considered for the next major update. We read everything.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community" class="section-pad community-section">
+    <div class="container">
+      <div class="section-label reveal">Join Us</div>
+      <h2 class="section-title text-center reveal">The <span class="text-gradient">Community</span></h2>
+      <p class="section-sub text-center reveal">Half a million players strong. Come find your people.</p>
+      <div class="community-grid">
+        <a href="#" class="community-card glass reveal" style="--cc: #5865F2;">
+          <div class="cc-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          </div>
+          <h3>Discord</h3>
+          <p>12,000+ members. Bug reports, fan art, weekly events, and direct dev access.</p>
+          <span class="cc-cta">Join Server →</span>
+        </a>
+        <a href="#" class="community-card glass reveal" style="--cc: #FF0000;">
+          <div class="cc-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </div>
+          <h3>YouTube</h3>
+          <p>Patch notes, boss guides, speedrun showcases, and developer devlogs.</p>
+          <span class="cc-cta">Subscribe →</span>
+        </a>
+        <a href="#" class="community-card glass reveal" style="--cc: #000000;">
+          <div class="cc-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.28 8.28 0 004.83 1.56V6.79a4.85 4.85 0 01-1.06-.1z"/></svg>
+          </div>
+          <h3>TikTok</h3>
+          <p>Viral clips, insane runs, and short dev updates. Follow for daily content.</p>
+          <span class="cc-cta">Follow →</span>
+        </a>
+        <a href="#" class="community-card glass reveal" style="--cc: #E1306C;">
+          <div class="cc-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </div>
+          <h3>Instagram</h3>
+          <p>Behind-the-scenes art, sprite previews, and milestone celebrations.</p>
+          <span class="cc-cta">Follow →</span>
+        </a>
+        <a href="#" class="community-card glass reveal" style="--cc: #333;">
+          <div class="cc-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </div>
+          <h3>GitHub</h3>
+          <p>Open-source tools, modding API docs, and community-built extensions.</p>
+          <span class="cc-cta">Star Repo →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section-pad">
+    <div class="container contact-container">
+      <div class="section-label reveal">Get in Touch</div>
+      <h2 class="section-title text-center reveal">Contact <span class="text-gradient">Us</span></h2>
+      <p class="section-sub text-center reveal">Bug reports, press inquiries, partnership offers, or just a friendly message — we read everything.</p>
+      <div class="contact-wrap">
+        <div class="contact-info reveal">
+          <div class="ci-item glass">
+            <span class="ci-icon">📧</span>
+            <div>
+              <strong>Email</strong>
+              <p>hello@epicandgames.dev</p>
+            </div>
+          </div>
+          <div class="ci-item glass">
+            <span class="ci-icon">💬</span>
+            <div>
+              <strong>Discord</strong>
+              <p>discord.gg/coinblaster</p>
+            </div>
+          </div>
+          <div class="ci-item glass">
+            <span class="ci-icon">🐛</span>
+            <div>
+              <strong>Bug Reports</strong>
+              <p>github.com/epicandgames/coinblaster</p>
+            </div>
+          </div>
+          <div class="ci-item glass">
+            <span class="ci-icon">📰</span>
+            <div>
+              <strong>Press Kit</strong>
+              <p>Available on request via email</p>
+            </div>
+          </div>
+        </div>
+        <form id="contact-form" class="contact-form glass reveal" novalidate>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" autocomplete="off" />
+            <span class="form-error" id="error-name"></span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="off" />
+            <span class="form-error" id="error-email"></span>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option value="">Select a topic</option>
+              <option value="bug">Bug Report</option>
+              <option value="feedback">Feedback</option>
+              <option value="press">Press Inquiry</option>
+              <option value="partnership">Partnership</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="form-error" id="error-subject"></span>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us what's on your mind..."></textarea>
+            <span class="form-error" id="error-message"></span>
+          </div>
+          <button type="submit" class="btn-primary ripple w-full">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">EPIC<span>&</span>GAMES</div>
+          <p>A 2D coin collecting shooter built with passion by an indie team. Free forever. No compromises.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Discord" class="fsocial">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube" class="fsocial">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#" aria-label="GitHub" class="fsocial">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="fsocial">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-nav-group">
+          <h4>Game</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#gameplay">How to Play</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="game.html">Play Now</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-group">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="#">Discord</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-group">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Bug Reports</a></li>
+            <li><a href="#">Press Kit</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Epic&Games. All rights reserved. Coin Blaster is a free-to-play indie game.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
